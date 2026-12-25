@@ -2,6 +2,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 (async()=>{
+ const base=process.env.PAGES==='1'?'https://dibusure.github.io/Splopscan/':'http://127.0.0.1:8000/';
  const browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{});
  try{
   const page=await browser.newPage({viewport:{width:360,height:740},isMobile:true,hasTouch:true});
@@ -9,9 +10,19 @@ const assert=require('node:assert/strict');
   const errors=[],badRequests=[];
   page.on('pageerror',err=>errors.push(err.message));
   page.on('console',m=>{if(m.type()==='error')console.error(m.text())});
-  page.on('request',r=>{if(r.method()!=='GET'||(!r.url().startsWith('http://127.0.0.1:8000/')&&!r.url().startsWith('blob:')))badRequests.push(r.url())});
+  page.on('request',r=>{if(r.method()!=='GET'||(!r.url().startsWith(base)&&!r.url().startsWith('blob:')))badRequests.push(r.url())});
   try {
-   await page.goto('http://127.0.0.1:8000/');
+   if(process.env.PAGES==='1'){
+    const expected=require('node:fs').readFileSync('index.html','utf8');
+    for(let i=0;i<30;i++){
+     const res=await page.request.get(base+'?build='+process.env.GITHUB_SHA+'&attempt='+i);
+     if(res.ok()&&await res.text()===expected)break;
+     if(i===29)throw Error('Published index differs from the checked-out revision');
+     await new Promise(resolve=>setTimeout(resolve,5000));
+    }
+   }
+   console.log('Testing',base);
+   await page.goto(base+'?build='+process.env.GITHUB_SHA);
    const run=async()=>{
     await page.locator('#run').tap();
     await page.locator('#result').waitFor();
@@ -20,6 +31,11 @@ const assert=require('node:assert/strict');
     return await page.locator('#score').textContent();
    };
    const first=await run();
+   assert(Math.abs(Number(first.replace(',','.'))-.082)<.005);
+   await page.tap('#plus');
+   assert.equal(await page.locator('#scale').textContent(),'125%');
+   await page.tap('#reset');
+   assert.equal(await page.locator('#scale').textContent(),'100%');
    await page.tap('#marks');
    assert(!await page.locator('#heat').isVisible());
    await page.tap('#lat');

@@ -1,7 +1,7 @@
 name: Mobile smoke test
 on:
   push:
-    branches: [main]
+    branches: [main, gh-pages]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,8 +16,12 @@ jobs:
       - run: node tests/check.cjs
       - run: npm install --no-save --ignore-scripts playwright@1.56.1
       - name: Test local demo with synthetic images
+        if: github.ref_name != 'gh-pages'
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 &
           server=$!
           trap 'kill "$server"' EXIT
           CHROME="$(which google-chrome)" node tests/mobile.cjs
+      - name: Test GitHub Pages with synthetic images
+        if: github.ref_name == 'gh-pages'
+        run: PAGES=1 CHROME="$(which google-chrome)" node tests/mobile.cjs
