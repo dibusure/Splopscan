@@ -1,0 +1,23 @@
+name: Mobile smoke test
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node tests/check.cjs
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Test local demo with synthetic images
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          CHROME="$(which google-chrome)" node tests/mobile.cjs
