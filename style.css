@@ -127,3 +127,13 @@ nav a{flex:1;padding:0 4px;font-size:13px}
 footer.wrap{font-size:11px}footer span:last-child{text-align:right}
 .finance label{margin:16px 0;font-size:14px}.finance input[type=number]{width:100%}
 }
+/* Keep the two projections centred when the viewport changes. */
+.plate{top:50%;left:50%;translate:-50% -50%}
+#plain{white-space:pre-wrap;overflow-wrap:anywhere}
+.wide .viewer{height:100dvh}
+.wide #film{min-height:0}
+@media(max-width:375px){
+  .tools:not(.under){justify-content:center}
+  .actions{flex:1;justify-content:center}
+  .caption{font-size:9px}
+}
