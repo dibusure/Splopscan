@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101419">
+<title>Slopscan · Разбор рентгенограммы</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M3 9V5q0-2 2-2h4m6 0h4q2 0 2 2v4m0 6v4q0 2-2 2h-4M9 21H5q-2 0-2-2v-4M3 12h18"/></symbol>
+<symbol id="calc" viewBox="0 0 24 24"><path d="M4 19h16M6 15v-4m6 4V4m6 11V8"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M8 20H4v-4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6m-6 4h4"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+</defs></svg>
+<header><div class="wrap top">
+<a href="#study" class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"><path d="M2 11V4Q2 2 4 2h7m10 0h7q2 0 2 2v7m0 10v7q0 2-2 2h-7m-10 0H4q-2 0-2-2v-7"/><path d="M7 19 12 12l5 8 4-7h5"/></g></svg>Slopscan</a>
+<nav><a href="#study"><svg><use href="#scan"/></svg>Исследование</a><a href="#economy"><svg><use href="#calc"/></svg>Экономика</a></nav>
+<div class="badge">ДЕМО</div>
+<a href="https://github.com/dibusure/Splopscan" class="repo">GitHub ↗</a>
+</div></header>
+<main class="wrap">
+<section id="study">
+<div class="intro">
+<div><div class="eyebrow">XR &nbsp;/&nbsp; СЛУЧАЙ 001</div>
+<h1>Правое запястье</h1></div>
+<p class="note"><svg><use href="#info"/></svg>Синтетический снимок и заданные ответы.<br>Демонстрация интерфейса без запуска модели.</p>
+</div>
+<div class="grid">
+<section class="viewer" aria-label="Просмотр снимков">
+<div class="tools">
+<div class="seg" id="views" aria-label="Выбор проекций" role="group">
+<button data-view="both" aria-pressed="true">Обе</button><button data-view="pa" aria-pressed="false">Прямая</button><button data-view="lat" aria-pressed="false">Боковая</button>
+</div>
+<div class="actions">
+<button id="marks" aria-pressed="true"><svg><use href="#eye"/></svg>Разметка</button>
+<button id="expandView" title="Развернуть просмотр" aria-label="Развернуть просмотр" aria-pressed="false"><svg><use href="#expand"/></svg></button>
+</div>
+</div>
+<div id="film" data-view="both">
+<div class="frame pa" role="img" aria-label="Иллюстрация правого запястья в прямой проекции">
+<span class="side">R</span><span class="caption">01 &nbsp; Прямая</span>
+<div class="plate"><div class="xray"></div><div class="box"><b>01</b></div></div>
+</div>
+<div class="frame lat" role="img" aria-label="Иллюстрация того же запястья в боковой проекции">
+<span class="side">R</span><span class="caption">02 &nbsp; Боковая</span>
+<div class="plate"><div class="xray"></div><div class="box"><b>01</b></div></div>
+</div>
+</div>
+<div class="tools under">
+<div class="zoom"><button id="minus" aria-label="Уменьшить">−</button><output id="scale">100%</output><button id="plus" aria-label="Увеличить">+</button></div>
+<label class="light" title="Яркость"><svg><use href="#sun"/></svg><input type="range" min="50" max="175" value="100" id="light" aria-label="Яркость"></label>
+<button id="reset" title="Сбросить масштаб и яркость"><svg><use href="#reset-icon"/></svg><span>Сбросить</span></button>
+</div>
+</section>
+<aside>
+<div class="asideHead"><h2>Разбор снимка</h2><span class="tag">1 зона</span></div>
+<div class="finding">
+<div class="label"><i></i>ОБЛАСТЬ 01</div>
+<h3>Подозрение на перелом</h3>
+<div class="row"><span>Оценка модели</span><strong>0,82</strong></div>
+<div class="meter"><div></div></div>
+<small>Условный балл от 0 до 1. Вероятность перелома не рассчитана.</small>
+</div>
+<dl>
+<div><dt>Кость</dt><dd>Лучевая</dd></div>
+<div><dt>Отдел</dt><dd>Дистальный</dd></div>
+<div><dt>Сторона</dt><dd>Правая</dd></div>
+<div><dt>Смещение</dt><dd>Не оценено</dd></div>
+</dl>
+<button class="primary" id="compare" aria-expanded="false" aria-controls="reference">Сравнить с врачом <svg><use href="#arrow"/></svg></button>
+<div id="reference" hidden>
+<h4>Учебный пример описания врача</h4>
+<p>Косая линия перелома в дистальном отделе правой лучевой кости. В этом примере смещения нет.</p>
+<p class="diff">Кость, сторона и отдел совпали. В исходном черновике не указаны направление линии и наличие смещения.</p>
+</div>
+</aside>
+</div>
+<section class="draft">
+<div class="row"><h2><svg><use href="#doc"/></svg>Черновик описания</h2>
+<button id="edit" aria-expanded="false" aria-controls="draftText">Редактировать</button></div>
+<p id="plain"></p>
+<textarea hidden id="draftText" maxlength="1500" rows="4" aria-label="Учебный черновик">В дистальном отделе правой лучевой кости отмечена область, подозрительная на перелом. Характер повреждения и смещение требуют уточнения.</textarea>
+<div class="row"><small>Правки остаются в этой вкладке. Не вводите данные пациентов.</small><button id="restore">Вернуть пример</button></div>
+</section>
+</section>
+<section id="economy" hidden>
+<div class="intro"><div><div class="eyebrow">МОДЕЛЬ ЗАТРАТ</div><h1>Экономика пилота</h1></div>
+<p class="note"><svg><use href="#info"/></svg>Условный сценарий для обсуждения с клиникой.<br>Фактическое время предстоит измерить.</p></div>
+<div class="grid finance">
+<form class="draft" id="inputs">
+<h2>Параметры клиники</h2>
+<label>Исследований в месяц<input type="number" min="1" max="1000000" required value="1200" id="volume"></label>
+<label>Стоимость часа врача, ₽<input type="number" min="1" max="1000000" required value="1500" id="rate"></label>
+<label>Затраты на систему в месяц, ₽<input type="number" min="0" max="100000000" required value="12000" id="cost"></label>
+<label>Экономия на исследовании <output id="sec"></output><input id="seconds" type="range" min="-60" max="180" step="1" value="30"></label>
+<button type="reset"><svg><use href="#reset-icon"/></svg>Вернуть пример</button>
+</form>
+<aside class="summary"><h2>За месяц</h2>
+<div aria-live="polite" id="numbers">
+<div class="total" id="net"></div>
+<p>Стоимость времени за вычетом затрат</p>
+<dl><div><dt>Экономия времени</dt><dd id="hours"></dd></div>
+<div><dt>Стоимость времени</dt><dd id="benefit"></dd></div>
+<div><dt>Расходы</dt><dd id="expenses"></dd></div></dl>
+<p id="threshold"></p>
+</div>
+<p hidden id="invalid" role="alert">Проверьте поля. Количество исследований и ставка должны быть больше нуля, расходы — от нуля. Используйте целые числа в заданных пределах.</p>
+</aside></div>
+<section class="draft"><h2>Как измерить эффект</h2>
+<p>Сравним время от открытия снимка до готового описания с подсказками и без них. Включим ожидание программы и исправление ошибок. Отдельно посчитаем пропуски и ложные тревоги в обеих группах.</p>
+<p>Часы считаем по числу исследований и среднему выигрышу в секундах. Умножаем на часовую ставку и вычитаем расходы. При фиксированной зарплате высвобожденное время само по себе не приносит денег. Для финансового отчёта нужны фактические изменения переработок и числа оплаченных исследований.</p></section>
+</section>
+</main>
+<footer class="wrap"><span>Slopscan &nbsp; / &nbsp; Учебный прототип</span><span>Не для диагностики</span></footer>
+</body>
+</html>
